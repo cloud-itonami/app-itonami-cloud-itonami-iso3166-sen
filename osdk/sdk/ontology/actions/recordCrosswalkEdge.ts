@@ -8,23 +8,17 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace deactivateGovernanceAuthority {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    authorityName: {
-      displayName: 'AuthorityName';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    authorityType: {
-      displayName: 'AuthorityType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    contactEmail: {
-      displayName: 'ContactEmail';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -35,17 +29,17 @@ export namespace deactivateGovernanceAuthority {
       nullable: false;
       type: 'timestamp';
     };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -59,14 +53,32 @@ export namespace deactivateGovernanceAuthority {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    mappingRelation: {
+      displayName: 'MappingRelation';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    jurisdictionScope: {
-      displayName: 'JurisdictionScope';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,28 +98,32 @@ export namespace deactivateGovernanceAuthority {
   };
 
   /**
-   * Mark a governance authority as inactive, preventing new phase assignments.
+   * Record a verified crosswalk edge from ISO3166-SEN.
    */
   export interface Params {
-    readonly authorityName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly authorityType: ActionParam.PrimitiveType<'string'>;
-
-    readonly contactEmail?: ActionParam.PrimitiveType<'string'> | null;
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly jurisdictionScope: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +133,70 @@ export namespace deactivateGovernanceAuthority {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a governance authority as inactive, preventing new phase assignments.
+     * Record a verified crosswalk edge from ISO3166-SEN.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: deactivateGovernanceAuthority.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<deactivateGovernanceAuthority.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Mark a governance authority as inactive, preventing new phase assignments.
+ * Record a verified crosswalk edge from ISO3166-SEN.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} authorityName
- * @param {ActionParam.PrimitiveType<"string">} authorityType
- * @param {ActionParam.PrimitiveType<"string">} [contactEmail]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} jurisdictionScope
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface deactivateGovernanceAuthority extends ActionDefinition<deactivateGovernanceAuthority.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'deactivateGovernanceAuthority';
-    description: 'Mark a governance authority as inactive, preventing new phase assignments.';
-    displayName: 'Deactivate Governance Authority';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISO3166-SEN.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      GovernanceAuthority: {
+      Iso3166SenCrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: deactivateGovernanceAuthority.ParamsDefinition;
-    rid: 'ri.action.deactivate-governance-authority';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'deactivate-governance-authority';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: deactivateGovernanceAuthority.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'deactivateGovernanceAuthority';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'deactivate-governance-authority';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const deactivateGovernanceAuthority: deactivateGovernanceAuthority = {
-  apiName: 'deactivateGovernanceAuthority',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'deactivate-governance-authority',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };
